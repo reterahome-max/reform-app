@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  /* Prevent iOS Safari from zooming on input focus (requires font-size >= 16px) */
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+
+  /* Smooth box-sizing baseline */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+}
