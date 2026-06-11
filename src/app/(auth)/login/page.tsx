@@ -5,13 +5,15 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { signIn } from "@/lib/firebase/auth";
+import { LogIn, UserRound } from "lucide-react";
+import { signIn, signInAsGuest } from "@/lib/firebase/auth";
 import { loginSchema, type LoginFormData } from "@/lib/validations";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [error, setError]           = useState("");
+  const [loading, setLoading]       = useState(false);
+  const [guestLoading, setGuestLoading] = useState(false);
 
   const {
     register,
@@ -31,6 +33,21 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
+  const handleGuest = async () => {
+    setGuestLoading(true);
+    setError("");
+    try {
+      await signInAsGuest();
+      router.push("/mode-select");
+    } catch {
+      setError("ゲストログインに失敗しました。しばらくしてから再試行してください。");
+    } finally {
+      setGuestLoading(false);
+    }
+  };
+
+  const busy = loading || guestLoading;
 
   return (
     <div className="bg-white rounded-2xl shadow-xl p-8">
@@ -75,12 +92,33 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          disabled={loading}
-          className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-2.5 rounded-lg transition-colors"
+          disabled={busy}
+          className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-2.5 rounded-lg transition-colors"
         >
+          <LogIn size={16} />
           {loading ? "ログイン中..." : "ログイン"}
         </button>
       </form>
+
+      {/* Divider */}
+      <div className="flex items-center gap-3 my-5">
+        <div className="flex-1 h-px bg-slate-200" />
+        <span className="text-xs text-slate-400 font-medium">または</span>
+        <div className="flex-1 h-px bg-slate-200" />
+      </div>
+
+      {/* Guest login */}
+      <button
+        onClick={handleGuest}
+        disabled={busy}
+        className="w-full flex items-center justify-center gap-2 border border-slate-300 hover:border-slate-400 hover:bg-slate-50 disabled:opacity-50 text-slate-700 font-medium py-2.5 rounded-lg transition-colors"
+      >
+        <UserRound size={16} className="text-slate-500" />
+        {guestLoading ? "ログイン中..." : "ゲストとして試す"}
+      </button>
+      <p className="text-center text-xs text-slate-400 mt-2">
+        登録不要・データは端末に保存されません
+      </p>
 
       <p className="text-center text-sm text-slate-500 mt-6">
         アカウントをお持ちでない方は{" "}

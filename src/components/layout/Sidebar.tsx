@@ -67,7 +67,7 @@ function NavLink({
 export function Sidebar() {
   const pathname          = usePathname();
   const router            = useRouter();
-  const { user }          = useAuth();
+  const { user, firebaseUser } = useAuth();
   const { mode, setMode } = useMode();
   const { startTour }     = useTour();
 
@@ -174,7 +174,7 @@ export function Sidebar() {
       {/* User + Logout */}
       <div className="shrink-0 px-2 pb-4 border-t border-slate-100 pt-3 xl:px-3">
         <div className="hidden xl:block px-3 py-1 text-xs text-slate-400 truncate mb-1">
-          {user?.displayName ?? user?.email ?? "ユーザー"}
+          {firebaseUser?.isAnonymous ? "ゲスト" : (user?.displayName ?? user?.email ?? "ユーザー")}
         </div>
         <button
           onClick={handleLogout}

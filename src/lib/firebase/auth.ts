@@ -1,6 +1,7 @@
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  signInAnonymously,
   signOut,
   onAuthStateChanged,
   updateProfile,
@@ -30,6 +31,10 @@ export async function signUp(
     createdAt: serverTimestamp(),
   });
   return credential;
+}
+
+export async function signInAsGuest() {
+  return signInAnonymously(auth);
 }
 
 export async function logOut() {
