@@ -93,7 +93,7 @@ export function Sidebar() {
       className={cn(
         "hidden md:flex md:flex-col",
         "md:w-16 xl:w-64",
-        "bg-white border-r border-slate-200 h-screen fixed left-0 top-0 shadow-sm z-30",
+        "bg-white border-r border-slate-200 h-dvh fixed left-0 top-0 shadow-sm z-30",
         "transition-[width] duration-200"
       )}
     >

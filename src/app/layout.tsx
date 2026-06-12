@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/layout/AuthProvider";
@@ -12,10 +12,16 @@ export const metadata: Metadata = {
   description: "リフォーム現地調査と自動見積を効率化するWebアプリケーション",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full bg-slate-50 text-slate-900">
+    <html lang="ja" className={`${geistSans.variable} antialiased`}>
+      <body className="bg-slate-50 text-slate-900">
         <AuthProvider>
           <ModeProvider>
             <TourProvider>{children}</TourProvider>

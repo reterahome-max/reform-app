@@ -15,7 +15,7 @@ export default function HomePage() {
   }, [firebaseUser, loading, router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900">
+    <div className="min-h-dvh flex items-center justify-center bg-slate-900">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400" />
     </div>
   );

@@ -6,6 +6,14 @@
 }
 
 @layer base {
+  /* Mobile-app-like viewport fix: prevent body bounce and full-height baseline */
+  html,
+  body {
+    height: 100%;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
   /* Prevent iOS Safari from zooming on input focus (requires font-size >= 16px) */
   input[type="text"],
   input[type="number"],
@@ -22,4 +30,10 @@
   *, *::before, *::after {
     box-sizing: border-box;
   }
+}
+
+/* Momentum-scroll container with rubber-band suppression */
+.app-main {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }

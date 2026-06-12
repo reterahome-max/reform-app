@@ -49,7 +49,7 @@ export default function ModeSelectPage() {
 
   if (loading || !firebaseUser) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-dvh flex items-center justify-center bg-white">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
       </div>
     );
@@ -58,7 +58,7 @@ export default function ModeSelectPage() {
   const keypad = [1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "del"] as const;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-slate-100 flex flex-col items-center justify-center p-6">
+    <div className="min-h-dvh bg-gradient-to-br from-blue-50 via-white to-slate-100 flex flex-col items-center justify-center p-6">
       {/* ロゴ */}
       <div className="text-center mb-12">
         <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200">
